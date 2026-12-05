@@ -1,0 +1,213 @@
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return """
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroTools</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252c40;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 35px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #60a5fa;
+}
+
+.hero p {
+    color: #aab4ca;
+    font-size: 17px;
+}
+
+.card {
+    background: #151d32;
+    border: 1px solid #283550;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.card h2 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aab4ca;
+    margin-bottom: 25px;
+}
+
+.result {
+    background: #0b1020;
+    border: 1px solid #34415e;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+    margin-bottom: 20px;
+    word-break: break-word;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.generate {
+    background: #3b82f6;
+    color: white;
+}
+
+.copy {
+    background: #26344f;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #73819d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 ZeroTools</div>
+    <nav>
+        <a href="/">Bosh sahifa</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to <span>ZeroTools</span></h1>
+    <p>Foydali onlayn vositalar bir joyda.</p>
+</section>
+
+<div class="card">
+    <h2>🎮 Nickname Generator</h2>
+    <p>O'yinlar uchun kreativ nickname yarat!</p>
+
+    <div class="result" id="nickname">
+        Zero_King
+    </div>
+
+    <button class="generate" onclick="generateName()">
+        🎲 Nickname yarat
+    </button>
+
+    <button class="copy" onclick="copyName()">
+        📋 Nusxalash
+    </button>
+
+    <p id="message" style="margin-top:15px;"></p>
+</div>
+
+<footer>
+    © 2026 ZeroTools | Biz bilan imkoniyatlar cheksiz!
+</footer>
+
+<script>
+const names = [
+    "Shadow", "Dragon", "Ghost", "Hunter",
+    "Legend", "Phantom", "Storm", "Blaze",
+    "Wolf", "King", "Ninja", "Sniper",
+    "Dark", "Pro", "Ultra", "Cyber",
+    "Titan", "Venom", "Zero", "Eagle"
+];
+
+const symbols = [
+    "_", "X", "ツ", "々", "亗", "7", "99"
+];
+
+function generateName() {
+    let first = names[Math.floor(Math.random() * names.length)];
+    let second = names[Math.floor(Math.random() * names.length)];
+    let symbol = symbols[Math.floor(Math.random() * symbols.length)];
+
+    let nickname = first + symbol + second;
+
+    document.getElementById("nickname").innerText = nickname;
+    document.getElementById("message").innerText = "";
+}
+
+function copyName() {
+    let nickname = document.getElementById("nickname").innerText;
+
+    navigator.clipboard.writeText(nickname)
+        .then(() => {
+            document.getElementById("message").innerText =
+                "✅ Nickname nusxalandi!";
+        })
+        .catch(() => {
+            document.getElementById("message").innerText =
+                "Nusxalash amalga oshmadi.";
+        });
+}
+</script>
+
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    app.run(debug=False)
